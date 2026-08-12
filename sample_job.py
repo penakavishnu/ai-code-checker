@@ -52,7 +52,7 @@ filter_df = filtered_df.withColumn(
 )
 
 # Write output, partitioned by date for efficient Athena queries
-filter_df.write.mode("append").partitionBy("transaction_date").parquet(
+filter_df.write.mode("overwrite").partitionBy("transaction_date").parquet(
     "s3://my-bucket/processed/transactions/"
 )
 
